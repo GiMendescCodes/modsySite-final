@@ -18,7 +18,19 @@
   font-family: 'fonte4';
   src: url('fontes/StretchPro.otf') format('opentype');
 }
-
+/* Estado inicial para elementos animados pelo scroll */
+.scroll-item {
+  opacity: 0;
+  transform: translateZ(0); /* ativa GPU */
+  will-change: opacity, transform;
+  /* Não use transition aqui — o GSAP controla a animação */
+}
+html {
+    scroll-behavior: smooth;
+  /* Melhora a renderização de animações 3D */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 * {
   margin: 0;
   padding: 0;
@@ -41,6 +53,19 @@ body {
 }
 
 /* =============== HEADER =============== */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #F0F2F5; /* ou sua cor de fundo */
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+
+.header.hide {
+  transform: translateY(-100%);
+}
 .header {
   padding: 15px 0;
   align-items: center;
@@ -108,6 +133,7 @@ body {
   display: flex;
   justify-content: center;
   margin-right: 60px;
+  margin-top: 150px;
 }
 
 .hero-image-placeholder {

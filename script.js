@@ -1,47 +1,47 @@
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener("DOMContentLoaded", function () {
   // === FUNCIONALIDADE 1: Modal de Vídeo (opcional) ===
-  const modal = document.getElementById('video-modal');
+  const modal = document.getElementById("video-modal");
   if (modal) {
-    const videoPlayer = modal.querySelector('video');
+    const videoPlayer = modal.querySelector("video");
 
     if (videoPlayer) {
       // Clique nos cards
-      document.querySelectorAll('.trabalho-item').forEach(item => {
-        item.addEventListener('click', function () {
-          const videoSrc = this.getAttribute('data-video');
-          const posterSrc = this.getAttribute('data-poster');
+      document.querySelectorAll(".trabalho-item").forEach((item) => {
+        item.addEventListener("click", function () {
+          const videoSrc = this.getAttribute("data-video");
+          const posterSrc = this.getAttribute("data-poster");
 
           if (!videoSrc) {
-            console.warn('Nenhum vídeo definido para este item:', this);
+            console.warn("Nenhum vídeo definido para este item:", this);
             return;
           }
 
           videoPlayer.src = videoSrc;
-          videoPlayer.poster = posterSrc || '';
+          videoPlayer.poster = posterSrc || "";
           videoPlayer.muted = true;
           videoPlayer.load();
 
-          modal.style.display = 'flex';
+          modal.style.display = "flex";
 
-          videoPlayer.play().catch(e => {
-            console.warn('Falha ao reproduzir automaticamente:', e);
+          videoPlayer.play().catch((e) => {
+            console.warn("Falha ao reproduzir automaticamente:", e);
           });
         });
       });
 
       // Fecha ao clicar fora
-      modal.addEventListener('click', function (e) {
+      modal.addEventListener("click", function (e) {
         if (e.target === modal) {
-          modal.style.display = 'none';
+          modal.style.display = "none";
           videoPlayer.pause();
-          videoPlayer.src = '';
+          videoPlayer.src = "";
         }
       });
     }
   }
 
   // === FUNCIONALIDADE 2: Carrossel (sempre ativo se existir) ===
-  const carousel = document.querySelector('.carousel-wrapper');
+  const carousel = document.querySelector(".carousel-wrapper");
   if (carousel) {
     let isDown = false;
     let startX;
@@ -51,14 +51,14 @@ document.addEventListener('DOMContentLoaded', function () {
       isDown = true;
       startX = e.pageX - carousel.offsetLeft;
       scrollLeft = carousel.scrollLeft;
-      carousel.style.cursor = 'grabbing';
-      carousel.style.userSelect = 'none';
+      carousel.style.cursor = "grabbing";
+      carousel.style.userSelect = "none";
     };
 
     const handleMouseUp = () => {
       isDown = false;
-      carousel.style.cursor = '';
-      carousel.style.userSelect = '';
+      carousel.style.cursor = "";
+      carousel.style.userSelect = "";
     };
 
     const handleMouseMove = (e) => {
@@ -69,9 +69,58 @@ document.addEventListener('DOMContentLoaded', function () {
       carousel.scrollLeft = scrollLeft - walk;
     };
 
-    carousel.addEventListener('mousedown', handleMouseDown);
-    carousel.addEventListener('mouseup', handleMouseUp);
-    carousel.addEventListener('mouseleave', handleMouseUp);
-    carousel.addEventListener('mousemove', handleMouseMove);
+    carousel.addEventListener("mousedown", handleMouseDown);
+    carousel.addEventListener("mouseup", handleMouseUp);
+    carousel.addEventListener("mouseleave", handleMouseUp);
+    carousel.addEventListener("mousemove", handleMouseMove);
   }
 });
+let lastScrollY = window.scrollY;
+const header = document.querySelector(".main-header");
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > lastScrollY && window.scrollY > 100) {
+    // Rolando para BAIXO → esconde
+    header.classList.add("hide");
+  } else {
+    // Rolando para CIMA → mostra
+    header.classList.remove("hide");
+  }
+  lastScrollY = window.scrollY;
+});
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const header = document.querySelector('.header');
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      if (window.scrollY > lastScrollY && window.scrollY > 80) {
+        // Rolando para BAIXO → esconde
+        header.classList.add('hide');
+      } else {
+        // Rolando para CIMA → mostra
+        header.classList.remove('hide');
+      }
+      lastScrollY = window.scrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+  });
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+        // Opcional: remover 'visible' ao sair da tela (não recomendado para performance)
+        // else { entry.target.classList.remove('visible'); }
+      });
+    }, {
+      threshold: 0.15 // dispara quando 15% do elemento estiver visível
+    });
+
+    document.querySelectorAll('.scroll-reveal').forEach(el => {
+      observer.observe(el);
+    });
+  });
